@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gender Reveal | ¿Niño o Niña?</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Swiper CSS para el carrusel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<body>
+
+<!-- HEADER / PORTADA - Solo la imagen, sin texto encima -->
+<section class="hero">
+    <img src="header.jpg" alt="Gender Reveal" class="hero-imagen">
+</section>
+
+<!-- Sección Detalles del Evento (con wallpaper1 como fondo) -->
+<section id="detalles" class="detalles" style="background-image: url('wallpaper1.jpg'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <div class="detalles-overlay"></div>
+    <div class="container">
+        <h2 class="section-title">¿Cuándo y <span>dónde</span>?</h2>
+        <div class="detalles-grid">
+            <div class="detalle-card">
+                <i class="far fa-calendar-alt"></i>
+                <h3>Fecha</h3>
+                <p>Sábado 15 de Junio, 2025</p>
+            </div>
+            <div class="detalle-card">
+                <i class="far fa-clock"></i>
+                <h3>Hora</h3>
+                <p>4:00 PM - 8:00 PM</p>
+            </div>
+            <div class="detalle-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Lugar</h3>
+                <p>Jardín Los Encinos<br>Av. Las Flores 123</p>
+            </div>
+            <div class="detalle-card">
+                <i class="fas fa-palette"></i>
+                <h3>Código de vestimenta</h3>
+                <p>Rosa, Celeste o Blanco<br>¡Tú eliges!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección Sorpresa / Reveal (con wallpaper2 como fondo) -->
+<section class="reveal" style="background-image: url('wallpaper2.jpg'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <div class="reveal-overlay"></div>
+    <div class="container">
+        <div class="reveal-card">
+            <h2>¿Qué será? 🤫</h2>
+            <p>¡Ven a descubrirlo con nosotros! Tendremos juegos, sorpresas y un momento muy especial.</p>
+            <div class="pregunta">
+                <span>💙 ¿Será niño?</span>
+                <span>💖 ¿Será niña?</span>
+            </div>
+            <div class="botones-reveal">
+                <button id="btnNino" class="btn-azul">💙 Apuesto a niño</button>
+                <button id="btnNina" class="btn-rosa">💖 Apuesto a niña</button>
+            </div>
+            <div id="resultadoApuesta" class="resultado-apuesta"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Carrusel de Fotos (Swiper) -->
+<section class="carrusel-seccion">
+    <div class="container">
+        <h2 class="section-title">Nuestros <span>recuerdos</span></h2>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="carrusel1.jpg" alt="Recuerdo 1">
+                </div>
+                <div class="swiper-slide">
+                    <img src="carrusel2.jpg" alt="Recuerdo 2">
+                </div>
+                <div class="swiper-slide">
+                    <img src="carrusel3.jpg" alt="Recuerdo 3">
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Mapa -->
+<section class="mapa">
+    <div class="container">
+        <h2 class="section-title">¿Cómo <span>llegar</span>?</h2>
+        <div class="mapa-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.453452345678!2d-66.12345678901234!3d-17.345678901234567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDIwJzQ0LjQiUyA2NsKwMDcnMjYuNCJX!5e0!3m2!1ses!2sbo!4v1234567890123!5m2!1ses!2sbo" 
+                width="100%" 
+                height="350" 
+                style="border:0; border-radius: 24px;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- RSVP (Confirmación) -->
+<section class="rsvp">
+    <div class="container">
+        <h2 class="section-title">Confirma tu <span>asistencia</span></h2>
+        <p class="rsvp-sub">¡Cuéntanos si podrás acompañarnos a descubrir la gran sorpresa!</p>
+        
+        <div class="rsvp-form">
+            <div class="form-group">
+                <input type="text" id="nombre" placeholder="Tu nombre completo" required>
+            </div>
+            <div class="form-group">
+                <select id="acompanantes">
+                    <option value="1">Solo yo (1 persona)</option>
+                    <option value="2">Con acompañante (2 personas)</option>
+                    <option value="3">Con familia (3+ personas)</option>
+                </select>
+            </div>
+            <div class="form-group radio-group">
+                <label>
+                    <input type="radio" name="asistencia" value="si" checked>¡Sí, quiero ir!
+                </label>
+                <label>
+                    <input type="radio" name="asistencia" value="no"> No podré asistir
+                </label>
+            </div>
+            <button id="btnConfirmar" class="btn-rsvp">Confirmar asistencia <i class="fas fa-gift"></i></button>
+            <div id="mensajeConfirmacion" class="mensaje-confirmacion"></div>
+        </div>
+        
+        <div class="contacto-whatsapp">
+            <p>📱 ¿Dudas? Escríbenos por WhatsApp</p>
+            <a href="https://wa.me/59177777777?text=Hola%20tengo%20una%20duda%20sobre%20el%20Gender%20Reveal" target="_blank" class="btn-wsp">
+                <i class="fab fa-whatsapp"></i> +591 7 7777 7777
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>🎈 Valentina & Marco— 15.06.2026 🎈</p>
+        <p class="footer-small">¿Niño o Niña? ¡Ven a descubrirlo!</p>
+    </div>
+</footer>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
