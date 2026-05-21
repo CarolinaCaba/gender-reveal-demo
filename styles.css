@@ -19,18 +19,22 @@ body {
 /* ========== HEADER / PORTADA ========== */
 .hero {
     width: 100%;
-    min-height: 100vh;
+    min-height: auto;  /* Cambia de 100vh a auto */
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    padding: 40px 20px;  /* Espacio alrededor */
+    background: linear-gradient(135deg, #ffb7c5 0%, #a8e6cf 100%);
 }
 
 .hero-imagen {
     width: 100%;
+    max-width: 400px;  /* Ancho máximo para que no se estire */
     height: auto;
     display: block;
-    object-fit: cover;
+    margin: 0 auto;     /* Centrar la imagen */
+    border-radius: 32px; /* Opcional: bordes redondeados */
 }
 
 /* ========== SECCIÓN DETALLES ========== */
